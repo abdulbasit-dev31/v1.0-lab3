@@ -1,0 +1,81 @@
+{
+  "seed": 42,
+  "input_dim": 129,
+  "provenance": {
+    "raw_csv_sha256": "3ef126de5cefff26eb11fbb4237f1a1401cb64b488e2f1d598c23cedeb4c45ae",
+    "split_sha256": "7e28b0dd8b92bdfb74605e0a4efe9f2e81bc7cea548af6a84b68d3d9006a62ca",
+    "preprocessor_sha256": "042464dd6c9570d05a921e33832e26ee61e6c4b9af8e03278f36730714bd253c"
+  },
+  "models": {
+    "mlp": {
+      "model": "MLP",
+      "filename": "baseline_1_mlp_best.pt",
+      "framework": "PyTorch",
+      "framework_version": "2.14.1+cu130",
+      "params": 75523,
+      "bytes": 313182,
+      "size_mb": 0.313182,
+      "best_val_epoch": 26,
+      "best_val_macro_f1": 0.7145693215339234,
+      "epochs_trained": 51,
+      "sha256": "a848bfdb9ceb909bbadff17cd86499c709037b3a56561f100777128e443cbd5e"
+    },
+    "resmlp": {
+      "model": "Residual MLP",
+      "filename": "baseline_2_resmlp_best.pt",
+      "framework": "PyTorch",
+      "framework_version": "2.14.1+cu130",
+      "params": 215811,
+      "bytes": 879159,
+      "size_mb": 0.879159,
+      "best_val_epoch": 10,
+      "best_val_macro_f1": 0.7112453166591637,
+      "epochs_trained": 35,
+      "sha256": "82806b6ab5791d0e3dd3047708b674227fd98ab69bc49aaa129d38bf974d38a9"
+    },
+    "cnn1d": {
+      "model": "1D-CNN",
+      "filename": "baseline_3_cnn1d_best.pt",
+      "framework": "PyTorch",
+      "framework_version": "2.14.1+cu130",
+      "params": 48131,
+      "bytes": 202712,
+      "size_mb": 0.202712,
+      "best_val_epoch": 28,
+      "best_val_macro_f1": 0.7122539182897238,
+      "epochs_trained": 53,
+      "sha256": "eed2fc4cdd11098a19193ca1adf95dfe5d05cae90fc159af7c7cd5bba1ae3b23"
+    },
+    "tabnet": {
+      "model": "TabNet",
+      "filename": "baseline_4_tabnet_best.pt",
+      "framework": "PyTorch",
+      "framework_version": "2.14.1+cu130",
+      "params": 36008,
+      "bytes": 196699,
+      "size_mb": 0.196699,
+      "best_val_epoch": 48,
+      "best_val_macro_f1": 0.6085440013070272,
+      "epochs_trained": 73,
+      "sha256": "8ddf69b8be2a41d65c393c5ae7c9ee8e24590c33635c23f4fcd8f1e570d554f4"
+    }
+  },
+  "training": {
+    "max_epochs": 200,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "batch_size": 128,
+    "early_stopping_patience": 25,
+    "scheduler_patience": 8,
+    "scheduler_factor": 0.5,
+    "tabnet_sparsity": 0.0001,
+    "cpu_threads": 2
+  },
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "scikit_learn": "1.6.1",
+    "torch": "2.14.1+cu130"
+  }
+}

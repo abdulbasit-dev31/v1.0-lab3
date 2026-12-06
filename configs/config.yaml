@@ -1,0 +1,26 @@
+seed: 42
+splits:
+  train: 0.70
+  val: 0.15
+  test: 0.15
+paths:
+  data: data/raw/data.csv
+  preprocessors: saved_models/preprocessors
+  weights: saved_models/baselines
+  manifest: saved_models/weights_manifest.json
+  experiments: experiments
+preprocessing:
+  min_category_frequency: 10
+training:
+  max_epochs: 200
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  batch_size: 128
+  early_stopping_patience: 25
+  scheduler_patience: 8
+  scheduler_factor: 0.5
+  tabnet_sparsity: 0.0001
+  cpu_threads: 2
+benchmark:
+  warmup: 20
+  samples: 300
